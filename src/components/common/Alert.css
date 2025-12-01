@@ -1,0 +1,127 @@
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5) var(--spacing-6);
+  border-radius: var(--radius-soft-xl);
+  border: 1.5px solid;
+  box-shadow: var(--shadow-soft-md);
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert__icon {
+  font-size: 1.25rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert__message {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  font-weight: var(--font-weight-medium);
+}
+
+.alert__close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+}
+
+.alert__close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Variantes */
+.alert--success {
+  background: linear-gradient(135deg, var(--mint-100), var(--mint-50));
+  border-color: var(--mint-300);
+  color: var(--mint-700);
+}
+
+.alert--error {
+  background: linear-gradient(135deg, var(--rose-100), var(--rose-50));
+  border-color: var(--rose-300);
+  color: var(--rose-700);
+}
+
+.alert--warning {
+  background: linear-gradient(135deg, var(--peach-100), var(--peach-50));
+  border-color: var(--peach-300);
+  color: var(--peach-700);
+}
+
+.alert--info {
+  background-color: #dbeafe;
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .alert {
+    padding: var(--spacing-4) var(--spacing-5);
+    gap: var(--spacing-3);
+  }
+
+  .alert__icon {
+    font-size: 1.125rem;
+    width: 20px;
+    height: 20px;
+  }
+
+  .alert__message {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 640px) {
+  .alert {
+    padding: var(--spacing-3) var(--spacing-4);
+    gap: var(--spacing-3);
+    border-radius: var(--radius-soft-lg);
+  }
+
+  .alert__icon {
+    font-size: 1rem;
+    width: 18px;
+    height: 18px;
+  }
+
+  .alert__message {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+
+  .alert__close {
+    font-size: 1.125rem;
+    padding: var(--spacing-1);
+  }
+}

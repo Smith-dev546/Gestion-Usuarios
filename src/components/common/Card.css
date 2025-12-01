@@ -1,0 +1,112 @@
+.card {
+  background: var(--soft-white);
+  border-radius: var(--radius-soft-2xl);
+  box-shadow: var(--shadow-soft-sm);
+  border: 1px solid var(--soft-border);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.card--hoverable {
+  cursor: pointer;
+}
+
+.card--hoverable:hover {
+  box-shadow: var(--shadow-soft-lg);
+  transform: translateY(-3px);
+  border-color: var(--lavender-200);
+}
+
+.card__header {
+  padding: var(--spacing-6) var(--spacing-6);
+  border-bottom: 1px solid var(--soft-border);
+}
+
+.card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--soft-text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--soft-text-secondary);
+  margin: var(--spacing-2) 0 0 0;
+  line-height: 1.6;
+  font-weight: var(--font-weight-normal);
+}
+
+.card__body {
+  padding: var(--spacing-6);
+}
+
+.card__footer {
+  padding: var(--spacing-5) var(--spacing-6);
+  background-color: var(--soft-bg-secondary);
+  border-top: 1px solid var(--soft-border);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .card__header {
+    padding: var(--spacing-5);
+  }
+
+  .card__body {
+    padding: var(--spacing-5);
+  }
+
+  .card__footer {
+    padding: var(--spacing-4) var(--spacing-5);
+  }
+
+  .card__title {
+    font-size: var(--font-size-base);
+  }
+
+  .card__subtitle {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 768px) {
+  .card__header {
+    padding: var(--spacing-4);
+  }
+
+  .card__body {
+    padding: var(--spacing-4);
+  }
+
+  .card__footer {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: var(--radius-soft-lg);
+  }
+
+  .card__header {
+    padding: var(--spacing-4);
+  }
+
+  .card__body {
+    padding: var(--spacing-4);
+  }
+
+  .card__footer {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+
+  .card__title {
+    font-size: var(--font-size-sm);
+  }
+
+  .card__subtitle {
+    font-size: var(--font-size-xs);
+  }
+}

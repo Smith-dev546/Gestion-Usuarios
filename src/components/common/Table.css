@@ -1,0 +1,206 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-soft-xl);
+  border: 1.5px solid var(--soft-border);
+  box-shadow: var(--shadow-soft-md);
+  background-color: var(--soft-white);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--soft-white);
+}
+
+.table__head {
+  background: linear-gradient(180deg, var(--lavender-50) 0%, var(--soft-white) 100%);
+  border-bottom: 2px solid var(--lavender-200);
+}
+
+.table__header {
+  padding: var(--spacing-5) var(--spacing-6);
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--lavender-700);
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+.table__body .table__row {
+  border-bottom: 1.5px solid var(--soft-border);
+  transition: all var(--transition-base);
+}
+
+.table__body .table__row:last-child {
+  border-bottom: none;
+}
+
+.table__body .table__row:hover {
+  background: linear-gradient(135deg, var(--lavender-50), var(--soft-white));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.table__row--clickable {
+  cursor: pointer;
+}
+
+.table__cell {
+  padding: var(--spacing-5) var(--spacing-6);
+  font-size: var(--font-size-sm);
+  color: var(--soft-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.table-loading,
+.table-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-16) var(--spacing-8);
+  background-color: var(--soft-white);
+  border-radius: var(--radius-soft-xl);
+  border: 1.5px solid var(--soft-border);
+  box-shadow: var(--shadow-soft-md);
+}
+
+.table-loading p,
+.table-empty p {
+  margin-top: var(--spacing-4);
+  color: var(--soft-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--lavender-200);
+  border-top-color: var(--lavender-500);
+  border-radius: 50%;
+  animation: spin 0.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Vista de tarjetas para móvil */
+.table-cards {
+  display: none;
+}
+
+.table-card {
+  background: var(--soft-white);
+  border: 1.5px solid var(--soft-border);
+  border-radius: var(--radius-soft-xl);
+  padding: var(--spacing-5);
+  margin-bottom: var(--spacing-4);
+  box-shadow: var(--shadow-soft-sm);
+  transition: all var(--transition-base);
+}
+
+.table-card--clickable {
+  cursor: pointer;
+}
+
+.table-card--clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft-md);
+  border-color: var(--lavender-200);
+}
+
+.table-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3) 0;
+  border-bottom: 1px solid var(--soft-border);
+  gap: var(--spacing-4);
+}
+
+.table-card__row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.table-card__row:first-child {
+  padding-top: 0;
+}
+
+.table-card__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--soft-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.table-card__value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--soft-text-primary);
+  text-align: right;
+  word-break: break-word;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .table__header,
+  .table__cell {
+    padding: var(--spacing-4) var(--spacing-5);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ocultar tabla y mostrar tarjetas */
+  .table-container--desktop {
+    display: none;
+  }
+
+  .table-cards--mobile {
+    display: block;
+  }
+
+  .table-loading,
+  .table-empty {
+    padding: var(--spacing-12) var(--spacing-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .table-card {
+    padding: var(--spacing-4);
+    border-radius: var(--radius-soft-lg);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .table-card__row {
+    padding: var(--spacing-2) 0;
+  }
+
+  .table-card__label {
+    font-size: 0.625rem;
+  }
+
+  .table-card__value {
+    font-size: var(--font-size-xs);
+  }
+
+  .table-loading,
+  .table-empty {
+    padding: var(--spacing-10) var(--spacing-3);
+  }
+
+  .spinner {
+    width: 2rem;
+    height: 2rem;
+  }
+}

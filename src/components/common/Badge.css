@@ -1,0 +1,91 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-soft-xl);
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.badge--sm {
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+
+.badge--md {
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-xs);
+}
+
+.badge--lg {
+  padding: var(--spacing-2) var(--spacing-5);
+  font-size: var(--font-size-sm);
+}
+
+/* Variants */
+.badge--default {
+  background: linear-gradient(135deg, var(--lavender-100), var(--lavender-50));
+  color: var(--lavender-700);
+  border: 1.5px solid var(--lavender-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--primary {
+  background: linear-gradient(135deg, var(--lavender-100), var(--lavender-50));
+  color: var(--lavender-700);
+  border: 1.5px solid var(--lavender-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--success {
+  background: linear-gradient(135deg, var(--mint-100), var(--mint-50));
+  color: var(--mint-700);
+  border: 1.5px solid var(--mint-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--warning {
+  background: linear-gradient(135deg, var(--peach-100), var(--peach-50));
+  color: var(--peach-700);
+  border: 1.5px solid var(--peach-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--danger {
+  background: linear-gradient(135deg, var(--rose-100), var(--rose-50));
+  color: var(--rose-700);
+  border: 1.5px solid var(--rose-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--info {
+  background: linear-gradient(135deg, var(--lavender-100), var(--lavender-50));
+  color: var(--lavender-700);
+  border: 1.5px solid var(--lavender-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+/* Admin/User specific */
+.badge--admin {
+  background: linear-gradient(135deg, var(--lavender-100), var(--lavender-50));
+  color: var(--lavender-700);
+  border: 1.5px solid var(--lavender-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+.badge--user {
+  background: linear-gradient(135deg, var(--mint-100), var(--mint-50));
+  color: var(--mint-700);
+  border: 1.5px solid var(--mint-200);
+  box-shadow: var(--shadow-soft-sm);
+}
+
+/* Hover effect */
+.badge:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft-md);
+}

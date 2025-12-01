@@ -1,0 +1,112 @@
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 100%;
+}
+
+.input-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--soft-text-primary);
+  margin-bottom: var(--spacing-2);
+  letter-spacing: -0.01em;
+  display: block;
+}
+
+.input-required {
+  color: var(--rose-500);
+  margin-left: var(--spacing-1);
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px var(--spacing-5);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--soft-text-primary);
+  background-color: rgba(249, 250, 251, 0.5);
+  border: 1.5px solid var(--soft-border);
+  border-radius: var(--radius-soft-xl);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  height: 50px;
+}
+
+.input-field:hover:not(:disabled) {
+  border-color: var(--lavender-300);
+  background-color: rgba(249, 250, 251, 0.8);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--lavender-400);
+  box-shadow: 0 0 0 3px rgba(155, 127, 240, 0.1);
+  background-color: var(--soft-white);
+}
+
+.input-field:disabled {
+  background-color: var(--soft-bg-secondary);
+  color: var(--soft-text-tertiary);
+  cursor: not-allowed;
+  border-color: var(--soft-border);
+}
+
+.input-field::placeholder {
+  color: var(--soft-text-light);
+}
+
+.input-field--error {
+  border-color: var(--rose-400);
+  background-color: rgba(255, 228, 230, 0.3);
+}
+
+.input-field--error:focus {
+  border-color: var(--rose-500);
+  box-shadow: 0 0 0 3px rgba(255, 138, 184, 0.1);
+}
+
+.input-field--success {
+  border-color: var(--mint-400);
+  background-color: rgba(209, 250, 229, 0.3);
+}
+
+.input-field--success:focus {
+  border-color: var(--mint-500);
+  box-shadow: 0 0 0 3px rgba(75, 197, 163, 0.1);
+}
+
+.input-field--filled {
+  background-color: var(--soft-white);
+}
+
+.input-error {
+  font-size: var(--font-size-xs);
+  color: var(--rose-600);
+  margin-top: var(--spacing-1);
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  animation: shake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .input-field {
+    font-size: 16px; /* Prevenir zoom en iOS */
+  }
+}

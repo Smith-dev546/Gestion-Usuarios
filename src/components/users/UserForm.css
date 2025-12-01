@@ -1,0 +1,194 @@
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+/* Sections */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+/* Input with Icon */
+.input-with-icon {
+  position: relative;
+}
+
+.input-icon-form {
+  position: absolute;
+  left: 16px;
+  top: 50px;
+  width: 18px;
+  height: 18px;
+  color: var(--lavender-400);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-with-icon:focus-within .input-icon-form {
+  color: var(--lavender-600);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.input-with-icon .input-field {
+  padding-left: 48px !important;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--soft-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  letter-spacing: -0.01em;
+}
+
+.label-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--lavender-500);
+}
+
+/* Select */
+.form-select {
+  width: 100%;
+  padding: 12px 40px 12px var(--spacing-4);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--soft-text-primary);
+  background-color: rgba(249, 250, 251, 0.5);
+  border: 1.5px solid var(--soft-border);
+  border-radius: var(--radius-soft-xl);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239B7FF0'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  height: 46px;
+}
+
+.form-select:hover:not(:disabled) {
+  border-color: var(--lavender-300);
+  background-color: rgba(249, 250, 251, 0.8);
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--lavender-400);
+  box-shadow: 0 0 0 3px rgba(155, 127, 240, 0.1);
+  background-color: var(--soft-white);
+}
+
+.form-select:disabled {
+  background-color: var(--soft-bg-secondary);
+  color: var(--soft-text-tertiary);
+  cursor: not-allowed;
+  border-color: var(--soft-border);
+  opacity: 0.6;
+}
+
+/* Checkbox */
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  cursor: pointer;
+  user-select: none;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-checkbox-input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--lavender-500);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.form-checkbox-input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-checkbox__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.form-checkbox__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--soft-text-primary);
+  line-height: 1.4;
+}
+
+.form-checkbox__description {
+  font-size: var(--font-size-xs);
+  color: var(--soft-text-tertiary);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.3;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  justify-content: flex-end;
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-5);
+  border-top: 1.5px solid rgba(155, 127, 240, 0.08);
+}
+
+.form-actions button {
+  min-width: 120px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: var(--spacing-3);
+  }
+
+  .form-actions button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .form-section--secondary {
+    padding: var(--spacing-4);
+  }
+
+  .input-icon-form {
+    left: 12px;
+  }
+
+  .input-with-icon .input-field {
+    padding-left: 44px !important;
+  }
+}
